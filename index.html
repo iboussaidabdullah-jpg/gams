@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Runner Game</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#87ceeb;
+    font-family:Arial;
+}
+
+#game{
+    width:800px;
+    height:400px;
+    background:linear-gradient(#87ceeb,#228b22);
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+}
+
+#player{
+    width:40px;
+    height:60px;
+    background:#222;
+    position:absolute;
+    bottom:0;
+    left:100px;
+}
+
+.coin{
+    width:25px;
+    height:25px;
+    background:gold;
+    border-radius:50%;
+    position:absolute;
+    bottom:120px;
+}
+
+.obstacle{
+    width:40px;
+    height:50px;
+    background:red;
+    position:absolute;
+    bottom:0;
+}
+
+#score{
+    position:absolute;
+    top:10px;
+    left:10px;
+    font-size:25px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="game">
+<div id="score">Coins: 0</div>
+<div id="player"></div>
+</div>
+
+
+<script>
+
+let player=document.getElementById("player");
+let game=document.getElementById("game");
+let scoreText=document.getElementById("score");
+
+let y=0;
+let jumping=false;
+let score=0;
+
+
+// القفز
+document.addEventListener("keydown",e=>{
+ if(e.code=="Space" && !jumping){
+    jumping=true;
+    y=120;
+    let jump=setInterval(()=>{
+       y-=5;
+       player.style.bottom=y+"px";
+
+       if(y<=0){
+        clearInterval(jump);
+        jumping=false;
+       }
+
+    },20);
+ }
+});
+
+
+// صناعة العملات والعوائق
+setInterval(()=>{
+
+ let coin=document.createElement("div");
+ coin.className="coin";
+ coin.style.left="800px";
+ game.appendChild(coin);
+
+
+ let obstacle=document.createElement("div");
+ obstacle.className="obstacle";
+ obstacle.style.left="800px";
+ game.appendChild(obstacle);
+
+
+ let move=setInterval(()=>{
+
+ let x=parseInt(coin.style.left);
+ coin.style.left=x-5+"px";
+
+ let o=parseInt(obstacle.style.left);
+ obstacle.style.left=o-5+"px";
+
+
+ // جمع النقود
+ if(x<140 && x>80 && y>80){
+    score++;
+    scoreText.innerHTML="Coins: "+score;
+    coin.remove();
+ }
+
+
+ // الاصطدام
+ if(o<140 && o>80 && y<50){
+    alert("Game Over! Score: "+score);
+    location.reload();
+ }
+
+
+ if(x<0){
+   coin.remove();
+   clearInterval(move);
+ }
+
+ },30);
+
+
+},2000);
+
+</script>
+
+</body>
+</html>
